@@ -303,6 +303,16 @@ p { margin: 0; }
         </div>
       </div>
 
+      <!-- 갤러리 소개: gallery/data/exhibits.js 의 verified 전시에서 사진 카드를 만듭니다 -->
+      <div id="gallery-intro" style="margin-top: 56px" hidden>
+        <p style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #F2A93B">GALLERY</p>
+        <h3 style="margin-top: 14px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; color: #FFFFFF">랩의 전시실</h3>
+        <p style="margin-top: 12px; max-width: 700px; font-size: 15px; line-height: 1.8; color: #B6C0CE">
+          랩이 만든 데모기와 측정 장비를 실물 사진, 구성, 사양과 함께 모아 둔 곳입니다. 전시는 실물 확인을 마치는 대로 계속 늘어납니다.
+        </p>
+        <div id="gallery-intro-cards" style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px"></div>
+      </div>
+
       <a href="gallery/index.html" style="margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; border: 1px solid #4A3A1C; background: #15120D; border-radius: 3px; padding: 26px 28px; text-decoration: none">
         <span style="flex: 1 1 420px; min-width: 0; font-size: 16px; line-height: 1.7; color: #E6EBF2">여기 8종은 일부입니다. 랩이 측정해 온 기구물 전체를 갤러리에서 보실 수 있습니다.</span>
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; color: #F2A93B">전시 전체 보기 →</span>
@@ -471,6 +481,42 @@ p { margin: 0; }
     var body = "제품 유형: " + product + "\n액추에이터: " + act + "\n목표하는 감각:\n" + feel + "\n\n회사 / 이름 / 연락처:\n";
     window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   });
+})();
+</script>
+<script src="gallery/data/exhibits.js"></script>
+<script>
+(function () {
+  var box = document.getElementById('gallery-intro');
+  var grid = document.getElementById('gallery-intro-cards');
+  if (!box || !grid || !window.EXHIBITS) return;
+  var wings = {};
+  (window.WINGS || []).forEach(function (w) { wings[w.id] = w.ko; });
+  var items = window.EXHIBITS.filter(function (e) { return e.verified === true && e.photos && e.photos.length; });
+  if (!items.length) return;
+  items.forEach(function (e) {
+    var a = document.createElement('a');
+    a.href = 'gallery/index.html';
+    a.style.cssText = 'display:flex;flex-direction:column;border:1px solid #232B37;background:#11161F;border-radius:3px;overflow:hidden;text-decoration:none';
+    var img = document.createElement('img');
+    img.src = 'gallery/assets/photos/' + e.id + '/' + e.photos[0];
+    img.alt = e.title; img.loading = 'lazy';
+    img.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#0C1018';
+    var body = document.createElement('div');
+    body.style.cssText = 'padding:18px 20px;display:flex;flex-direction:column;gap:8px';
+    var tag = document.createElement('p');
+    tag.style.cssText = "font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.14em;color:#F2A93B";
+    tag.textContent = (wings[e.wing] || '') + (e.ic && e.ic.length ? ' · ' + e.ic.join(' / ') : '');
+    var h = document.createElement('h4');
+    h.style.cssText = 'font-size:16px;font-weight:700;line-height:1.4;color:#FFFFFF';
+    h.textContent = e.title;
+    var f = document.createElement('p');
+    f.style.cssText = 'font-size:12.5px;line-height:1.7;color:#8D98A9';
+    f.textContent = e.feel || '';
+    body.appendChild(tag); body.appendChild(h); body.appendChild(f);
+    a.appendChild(img); a.appendChild(body);
+    grid.appendChild(a);
+  });
+  box.hidden = false;
 })();
 </script>
 </body>
