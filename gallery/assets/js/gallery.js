@@ -1,7 +1,9 @@
 /* Haptic Design Lab Gallery — 렌더링 (데이터는 data/exhibits.js) */
 (function () {
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var WINGS = window.WINGS, EX = window.EXHIBITS;
+  var WINGS = window.WINGS;
+  /* verified 플래그가 붙은 전시만 노출 (data/exhibits.js) */
+  var EX = window.EXHIBITS.filter(function (e) { return e.verified === true; });
   var wingName = {};
   WINGS.forEach(function (w) { wingName[w.id] = w; });
 
@@ -140,7 +142,16 @@
   /* ---------- commissions ---------- */
   function renderCommissions() {
     var box = document.getElementById('rows');
-    window.COMMISSIONS.forEach(function (c, i) {
+    /* 관련 전시가 노출 중인 의뢰 작업만 표시하고, 하나도 없으면 섹션과 메뉴를 숨김 */
+    var list = window.COMMISSIONS.filter(function (c) { return byId[c.exhibit]; });
+    if (!list.length) {
+      var sec = document.getElementById('commissions');
+      if (sec) sec.hidden = true;
+      var navA = document.querySelector('.nav-links a[href="#commissions"]');
+      if (navA) navA.hidden = true;
+      return;
+    }
+    list.forEach(function (c, i) {
       var who = c.client + (c.where ? ' · ' + c.where : '');
       var link = el('button', { type: 'button', class: 'link', text: '관련 전시 보기 →' });
       link.addEventListener('click', function () { openRoom(c.exhibit); });

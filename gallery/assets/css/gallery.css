@@ -1,4 +1,5 @@
 /* Haptic Design Lab Gallery — 전시실(다크) / 랩(라이트) */
+[hidden]{display:none !important}
 :root{
   --bg:#0B0F14; --bg2:#0E141C; --card:#121821; --line:#1E2631; --line2:#3A4656;
   --text:#E8ECF1; --muted:#B4BFCA; --dim:#8995A3; --amber:#F2A33A; --amber2:#FFC46B;

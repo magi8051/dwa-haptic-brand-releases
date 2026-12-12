@@ -3,6 +3,7 @@
  * photos: assets/photos/<id>/ 폴더 안의 파일명 목록 (비어 있으면 "PHOTO · 추가" 자리표시가 표시됨)
  * ic: 칩으로 표시할 드라이버 이름 목록
  * 고객사 실명은 넣지 않습니다 (산업·국가로 표기).
+ * verified: true 인 전시만 화면에 나옵니다. Notion 원본과 대조해 확정한 전시에만 붙입니다.
  */
 window.WINGS = [
   { id: "auto", name: "Automotive", ko: "자동차" },
@@ -16,6 +17,15 @@ window.WINGS = [
 
 window.EXHIBITS = [
   /* ---------- Automotive ---------- */
+  {
+    id: "piezo-kit", wing: "auto", status: "done", verified: true,
+    title: "Piezo 햅틱 데모 키트", feel: "얇은 Piezo 필름 하나로 공조 버튼과 변속 레버의 클릭을 만듭니다.",
+    ic: ["DW3M120"], photos: ["01.jpg", "02.jpg", "03.jpg"],
+    purpose: "차량 공조(HVAC)와 주행 모드 화면을 7인치 OLED 한 장에 구현하고, 화면 뒤 Piezo 필름과 DW3M120으로 터치마다 촉감과 소리를 함께 돌려주는 휴대형 데모 키트입니다.",
+    specs: [["햅틱 드라이버", "DW3M120 (고전압 Piezo)"], ["액추에이터", "Piezo 필름 · 디스플레이 후면 부착"], ["디스플레이", "7\" OLED 터치"], ["메인보드", "Raspberry Pi 5"], ["사운드", "스피커 내장 · 햅틱과 동시 재생"], ["전원", "12V · USB-C"]],
+    highlights: ["HVAC 모드: A/C·온도·통풍/열선 버튼과 조그 다이얼, 버튼과 다이얼의 햅틱 세기를 각각 9단계로 조절", "Drive Mode: P·R·N·D 변속 게이트와 주행 모드 다이얼(ECO·COMFORT·SPORT·SNOW)에 서로 다른 햅틱", "커버를 열면 Piezo 필름과 구동 보드를 그대로 보여 줄 수 있는 구조"],
+    deploy: "제작을 완료했습니다."
+  },
   {
     id: "hvac", wing: "auto", status: "done", featured: true,
     title: "HVAC 햅틱 컨트롤", feel: "같은 화면, 드라이버만 바꾼 두 가지 촉감: LRA와 Piezo.",
@@ -35,7 +45,7 @@ window.EXHIBITS = [
     deploy: "일본 자동차 부품 제조사向 데모로 제작을 완료했습니다."
   },
   {
-    id: "tesla", wing: "auto", status: "done",
+    id: "ohc-touch", wing: "auto", status: "done",
     title: "OHC 터치·햅틱 통합", feel: "터치한 자리에서 바로 돌아오는 응답.",
     ic: ["DW7914"], photos: [], client: "완성차 업체",
     purpose: "완성차 OHC(오버헤드 콘솔)의 물리 버튼을 정전용량 터치로 전환하면서도, 버튼을 누르는 손맛은 그대로 유지하고 싶다는 요청에서 시작된 프로젝트입니다.",
@@ -46,7 +56,7 @@ window.EXHIBITS = [
 
   /* ---------- Building ---------- */
   {
-    id: "mitsubishi", wing: "building", status: "done",
+    id: "elevator-button", wing: "building", status: "done",
     title: "엘리베이터 햅틱 버튼", feel: "눌렀다는 확신을 버튼 안에서 만듭니다.",
     ic: ["DW791x"], photos: [], client: "엘리베이터 제조사 · 일본",
     purpose: "일본 엘리베이터 제조사向으로, 물리 버튼 대비 손색없는 햅틱 반응을 구현해 달라는 요청에서 시작되었습니다.",
@@ -191,13 +201,13 @@ window.EXHIBITS = [
     deploy: "펌웨어 아키텍처와 보드 설계를 진행하고 있습니다."
   },
   {
-    id: "autotune", wing: "platform", status: "progress",
-    title: "자동 햅틱 튜닝 벤치", feel: "액추에이터마다 다른 반응을 자동으로 맞춥니다.",
-    ic: ["DW7917"], photos: [],
-    purpose: "액추에이터마다 다른 진동 반응을 사람이 일일이 튜닝하지 않고 자동으로 최적화하기 위한 R&D 장비입니다.",
-    specs: [["햅틱 드라이버", "DW7917"], ["센서", "IIS3DWB 가속도 센서"], ["MCU", "AT32L021"]],
-    highlights: ["가속도 센서로 액추에이터 실측 반응을 자동 수집", "측정값 기반 최적 구동 파라미터 자동 산출 목표", "현재 GUI 디자인 단계, 보드 설계는 이후 진행 예정"],
-    deploy: "현재는 GUI 디자인 단계이며, 보드 설계는 이후 단계로 계획되어 있습니다."
+    id: "haptune-kit", wing: "platform", status: "done", verified: true,
+    title: "HapTune 데모 키트", feel: "기구물에 붙인 그대로 재고, 한 번의 실행으로 멈추는 파형까지 찾습니다.",
+    ic: ["DW7917", "DW7802"], photos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"],
+    purpose: "엔지니어 감에 따라 하루에서 길게는 일주일이 걸리던 햅틱 튜닝을 실측 기반 자동 튜닝으로 바꾸기 위해 만든 키트입니다. SAC Board와 3축 가속도 센서, 액추에이터를 지그 위에 고정하고 HapTune Studio로 구동과 계측을 함께 수행합니다.",
+    specs: [["구성", "SAC Board · Sensor Board · Actuator · 평가 지그"], ["햅틱 드라이버", "DW7917 (최대 10.2 V) · DW7802 (최대 6.12 V, Auto Brake)"], ["가속도 센서", "ST IIS3DWB 3축 · 기본 ±8 g · DC~6 kHz"], ["캡처", "3,333 S/s · 구동 명령에 동기"], ["소프트웨어", "HapTune Studio (SAC 알고리즘)"], ["출력", "결과 리포트 · C 코드 · 원시 데이터"]],
+    highlights: ["사전 점검부터 ACT 식별, 공진 확인, 구동·SAC 설계, 제동 비교, 검증·적용까지 7단계를 한 번에 실행", "실측 예: 브레이크 없이 65 ms 걸리던 잔진동을 SAC 제어로 10.9 ms 만에 멈춤 (목표 12 ms, 진동 크기 2.05 g)", "기준 기기의 클릭을 계측해 같은 감성을 재현하는 진동 복사와, MCU에 바로 넣는 C 코드 생성"],
+    deploy: "HapTune Studio 정식 버전과 2세대 SAC Board(DW7917 + DW7802)로 출하하고 있으며, 노트북 터치패드 양산 평가 장비로 쓰이고 있습니다."
   },
   {
     id: "piezoeval", wing: "platform", status: "done",
@@ -231,8 +241,8 @@ window.EXHIBITS = [
 /* 의뢰 작업: 고객 요구 → 결과물. exhibit는 EXHIBITS의 id */
 window.COMMISSIONS = [
   { exhibit: "adas-pad", client: "자동차 부품 제조사", where: "일본", brief: "주행 중 경고를 방향별로 즉시 알려 주는 인터페이스.", delivered: "ADAS Haptic PAD — 8채널, 좌·우 경고 진동." },
-  { exhibit: "mitsubishi", client: "엘리베이터 제조사", where: "일본", brief: "물리 버튼에 뒤지지 않는 엘리베이터 햅틱 버튼.", delivered: "엘리베이터 햅틱 버튼 데모 — 일본 지사 샘플 1세트 전달." },
-  { exhibit: "tesla", client: "완성차 업체", where: "", brief: "물리 버튼을 터치로 바꾸되 누르는 손맛은 유지.", delivered: "OHC 터치·햅틱 통합 보드 — 가장 강한 햅틱 파형까지 검증." },
+  { exhibit: "elevator-button", client: "엘리베이터 제조사", where: "일본", brief: "물리 버튼에 뒤지지 않는 엘리베이터 햅틱 버튼.", delivered: "엘리베이터 햅틱 버튼 데모 — 일본 지사 샘플 1세트 전달." },
+  { exhibit: "ohc-touch", client: "완성차 업체", where: "", brief: "물리 버튼을 터치로 바꾸되 누르는 손맛은 유지.", delivered: "OHC 터치·햅틱 통합 보드 — 가장 강한 햅틱 파형까지 검증." },
   { exhibit: "mouse", client: "마우스 브랜드", where: "해외", brief: "정밀 커서 햅틱과 클릭 햅틱을 함께 지원하는 마우스.", delivered: "하이브리드 햅틱 마우스 — 2차 PoC 완료, 기술 지원 가이드 제공." },
   { exhibit: "fsr", client: "가전 제조사", where: "", brief: "물리 버튼 없는 가전 표면의 명확한 클릭감.", delivered: "압력 감지 햅틱 버튼 데모 — 보드 회로 자료 보유." }
 ];
